@@ -84,7 +84,7 @@ export const Hero = () => {
           </div>
 
           <Column className="relative size-full max-h-[25dvh]">
-            <div className="left-12 w-[60rem] animate-fade-to-left opacity-0 vertical [--animation-delay:400ms] after:absolute after:bottom-0 after:left-0 after:size-full after:bg-[linear-gradient(180deg,rgba(13,12,12,0)_0%,rgba(13,12,12,.7)_34.48%,rgb(13,12,12)_82.36%)] md:w-[80rem] lg:ml-32 xl:w-[100rem]">
+            <div className="relative left-12 w-[60rem] animate-fade-to-left opacity-0 vertical [--animation-delay:400ms] after:absolute after:bottom-0 after:left-0 after:size-full after:bg-[linear-gradient(180deg,rgba(13,12,12,0)_0%,rgba(13,12,12,.7)_34.48%,rgb(13,12,12)_82.36%)] md:w-[80rem] lg:ml-32 xl:w-[100rem]">
               <Image
                 width={1920}
                 height={1080}
