@@ -7,7 +7,7 @@ export const channelsQueryKey = ['channels'];
 
 export const useChannelsQuery = (
   guildId: string,
-  queryOptions?: UseQueryOptions<Channel[], Error, Channel[], QueryKey>
+  queryOptions?: Omit<UseQueryOptions<Channel[], Error, Channel[], QueryKey>, 'queryKey' | 'queryFn'>
 ) => {
   const queryFn = async (): Promise<Channel[]> => {
     const channels = await selectChannelsForGuild(guildId);

@@ -25,9 +25,9 @@ export const getUser = cache(async (): Promise<User | null> => {
 
   if (!user) {
     const [newUser] = await insertUser({
-      avatarUrl: authUser.user_metadata.avatar_url,
+      avatarUrl: authUser.user_metadata.avatar_url ?? '/default-avatar.svg',
       id: authUser.id,
-      username: authUser.user_metadata.name
+      username: authUser.user_metadata.name ?? authUser.email?.split('@')[0] ?? 'Chitter user'
     });
 
     return newUser;

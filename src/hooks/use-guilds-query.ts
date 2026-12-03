@@ -10,7 +10,10 @@ export interface GuildsData {
 
 export const useGuildsQuery = (
   memberId: string,
-  queryOptions?: UseQueryOptions<GuildsData[], Error, GuildsData[], QueryKey>
+  queryOptions?: Omit<
+    UseQueryOptions<GuildsData[], Error, GuildsData[], QueryKey>,
+    'queryKey' | 'queryFn'
+  >
 ) => {
   const queryFn = async (): Promise<GuildsData[]> => {
     const guilds = await guildsForMember(memberId);

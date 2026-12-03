@@ -7,7 +7,10 @@ export const guildQueryKey = ['guild'];
 export const useGuildQuery = (
   guildId: string,
   memberId: string,
-  queryOptions?: UseQueryOptions<Guild | undefined, Error, Guild | undefined, QueryKey>
+  queryOptions?: Omit<
+    UseQueryOptions<Guild | undefined, Error, Guild | undefined, QueryKey>,
+    'queryKey' | 'queryFn'
+  >
 ) => {
   const queryFn = async (): Promise<Guild | undefined> => {
     try {

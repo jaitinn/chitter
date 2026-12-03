@@ -23,8 +23,8 @@ export async function GET(req: NextRequest) {
 
       if (!userExists) {
         await db.insert(users).values({
-          username: user.user_metadata.name,
-          avatarUrl: user.user_metadata.avatar_url,
+          username: user.user_metadata.name ?? user.email?.split('@')[0] ?? 'Chitter user',
+          avatarUrl: user.user_metadata.avatar_url ?? '/default-avatar.svg',
           id: user.id
         });
       }

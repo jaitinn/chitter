@@ -7,7 +7,7 @@ export const channelQueryKey = ['channel'];
 
 export const useChannelQuery = (
   channelId: string,
-  queryOptions?: UseQueryOptions<Channel, Error, Channel, QueryKey>
+  queryOptions?: Omit<UseQueryOptions<Channel, Error, Channel, QueryKey>, 'queryKey' | 'queryFn'>
 ) => {
   const queryFn = async () => {
     const [channel] = await getChannelInfo(channelId);

@@ -2,30 +2,23 @@
 
 import Image from 'next/image';
 
-import { useSignIn } from '@/hooks/use-sign-in';
-
 import { cn } from '@/lib/utils';
 
 import { Column, Row } from '@/components/flex';
 import { Icons } from '@/components/icons';
 import { LoginButton } from '@/components/login-button';
 import { SparklesText } from '@/components/magicui/sparkles-text';
-import { Button, ButtonLink } from '@/components/ui/button';
+import { ButtonLink } from '@/components/ui/button';
 
 const HeroBadgeButton = () => {
-  const [signIn] = useSignIn();
-
   return (
-    <Button
+    <LoginButton
       size="sm"
       variant="outline"
       className={cn(
         'focus-visible:riz-10 group relative z-10 w-fit translate-y-[-1rem] animate-fade-in cursor-pointer overflow-hidden rounded-full pr-2 text-xs font-semibold opacity-0 outline-none horizontal center [--animation-delay:200ms]',
         ' '
       )}
-      onClick={() => {
-        signIn();
-      }}
     >
       <div className="relative w-full gap-1 transition-transform delay-75 duration-300 horizontal center group-hover:-translate-y-7">
         Jump Into the Fun
@@ -36,7 +29,7 @@ const HeroBadgeButton = () => {
         Jump Into the Fun
         <Icons.ChevronRight className="size-3" />
       </div>
-    </Button>
+    </LoginButton>
   );
 };
 
@@ -51,11 +44,11 @@ export const Hero = () => {
             <div className="relative mx-0 translate-y-[-1rem] animate-fade-in text-balance to-foreground pt-5 text-left text-5xl font-bold leading-[1.1] tracking-tighter text-white opacity-0 [--animation-delay:400ms] md:py-2 md:text-7xl">
               Make your <br />
               words&nbsp;
-              <SparklesText className="text-indigo-400">echo</SparklesText>
+              <SparklesText className="text-indigo-400">chitter</SparklesText>
             </div>
 
             <p className="max-w-[30ch] translate-y-[-1rem] animate-fade-in text-base font-medium text-foreground/50 opacity-0 [--animation-delay:800ms] md:max-w-[40ch] md:text-lg">
-              Echo your words and create ripples that engage your entire community.
+              Share your thoughts and bring your community together in real time.
             </p>
 
             <Row className="mt-6 gap-4 text-foreground lg:mt-8">
@@ -76,7 +69,7 @@ export const Hero = () => {
                 size="icon"
                 variant="outline"
                 color="secondary"
-                href={'https://github.com/tylergeorges/echochat'}
+                href={'https://github.com/jaitinn/chitter'}
               >
                 <Icons.GitHub className="size-6 text-current" />
               </ButtonLink>
